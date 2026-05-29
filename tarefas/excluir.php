@@ -8,6 +8,6 @@ if ($id > 0) {
     mysqli_query($conexao, "DELETE FROM tarefas WHERE id = $id");
 }
 
-header("Location: listar.php");
+header("Location: listar.php?sucesso=excluida");
 exit;
 ?>

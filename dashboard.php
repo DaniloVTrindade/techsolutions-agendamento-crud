@@ -1,6 +1,7 @@
 <?php
 include "auth.php";
 include "conexao.php";
+include "helpers.php";
 
 $total_usuarios = 0;
 $total_tarefas = 0;
@@ -56,7 +57,7 @@ if ($resultado_concluidas) {
                 <span class="eyebrow">Painel interno</span>
                 <h1>Dashboard</h1>
             </div>
-            <p>Olá, <?php echo $_SESSION["usuario_nome"]; ?></p>
+            <p>Olá, <?php echo e($_SESSION["usuario_nome"]); ?></p>
         </header>
 
         <section class="cards">

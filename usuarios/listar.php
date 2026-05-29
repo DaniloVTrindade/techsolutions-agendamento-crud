@@ -1,8 +1,10 @@
 <?php
 include "../auth.php";
 include "../conexao.php";
+include "../helpers.php";
 
 $resultado = mysqli_query($conexao, "SELECT * FROM usuarios ORDER BY nome");
+$sucesso = isset($_GET["sucesso"]) ? $_GET["sucesso"] : "";
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -33,6 +35,10 @@ $resultado = mysqli_query($conexao, "SELECT * FROM usuarios ORDER BY nome");
         </header>
 
         <section class="table-wrap">
+            <?php if ($sucesso != "") { ?>
+                <div class="notice">Operacao realizada com sucesso.</div>
+            <?php } ?>
+
             <table>
                 <thead>
                     <tr>
@@ -43,14 +49,20 @@ $resultado = mysqli_query($conexao, "SELECT * FROM usuarios ORDER BY nome");
                     </tr>
                 </thead>
                 <tbody>
+                    <?php if (mysqli_num_rows($resultado) == 0) { ?>
+                        <tr>
+                            <td colspan="4" class="empty">Nenhum usuario cadastrado.</td>
+                        </tr>
+                    <?php } ?>
+
                     <?php while ($usuario = mysqli_fetch_array($resultado)) { ?>
                         <tr>
-                            <td><?php echo $usuario["id"]; ?></td>
-                            <td><?php echo $usuario["nome"]; ?></td>
-                            <td><?php echo $usuario["email"]; ?></td>
+                            <td><?php echo e($usuario["id"]); ?></td>
+                            <td><?php echo e($usuario["nome"]); ?></td>
+                            <td><?php echo e($usuario["email"]); ?></td>
                             <td class="row-actions">
-                                <a href="editar.php?id=<?php echo $usuario["id"]; ?>">Editar</a>
-                                <a class="danger" href="excluir.php?id=<?php echo $usuario["id"]; ?>" onclick="return confirm('Deseja excluir este usuário?')">Excluir</a>
+                                <a href="editar.php?id=<?php echo e($usuario["id"]); ?>">Editar</a>
+                                <a class="danger" href="excluir.php?id=<?php echo e($usuario["id"]); ?>" onclick="return confirm('Deseja excluir este usuario?')">Excluir</a>
                             </td>
                         </tr>
                     <?php } ?>

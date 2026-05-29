@@ -1,20 +1,34 @@
 <?php
 include "../auth.php";
 include "../conexao.php";
+include "../helpers.php";
 
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
+$erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $titulo = mysqli_real_escape_string($conexao, $_POST["titulo"]);
-    $descricao = mysqli_real_escape_string($conexao, $_POST["descricao"]);
-    $data_tarefa = mysqli_real_escape_string($conexao, $_POST["data_tarefa"]);
-    $status = mysqli_real_escape_string($conexao, $_POST["status"]);
+    $titulo_form = trim($_POST["titulo"]);
+    $descricao_form = trim($_POST["descricao"]);
+    $data_form = $_POST["data_tarefa"];
+    $status_form = $_POST["status"];
 
-    $sql = "UPDATE tarefas SET titulo = '$titulo', descricao = '$descricao', data_tarefa = '$data_tarefa', status = '$status' WHERE id = $id";
-    mysqli_query($conexao, $sql);
+    if (!status_valido($status_form)) {
+        $erro = "Status invalido.";
+    } else {
+        $titulo = mysqli_real_escape_string($conexao, $titulo_form);
+        $descricao = mysqli_real_escape_string($conexao, $descricao_form);
+        $data_tarefa = mysqli_real_escape_string($conexao, $data_form);
+        $status = mysqli_real_escape_string($conexao, $status_form);
 
-    header("Location: listar.php");
-    exit;
+        $sql = "UPDATE tarefas SET titulo = '$titulo', descricao = '$descricao', data_tarefa = '$data_tarefa', status = '$status' WHERE id = $id";
+
+        if (mysqli_query($conexao, $sql)) {
+            header("Location: listar.php?sucesso=atualizada");
+            exit;
+        }
+
+        $erro = "Nao foi possivel atualizar a tarefa. Confira os dados e tente novamente.";
+    }
 }
 
 $resultado = mysqli_query($conexao, "SELECT * FROM tarefas WHERE id = $id");
@@ -53,14 +67,18 @@ if (!$tarefa) {
         </header>
 
         <form class="form-panel" method="POST">
+            <?php if ($erro != "") { ?>
+                <div class="alert"><?php echo e($erro); ?></div>
+            <?php } ?>
+
             <label for="titulo">Título</label>
-            <input type="text" id="titulo" name="titulo" value="<?php echo $tarefa["titulo"]; ?>" required>
+            <input type="text" id="titulo" name="titulo" value="<?php echo e($tarefa["titulo"]); ?>" required>
 
             <label for="descricao">Descrição</label>
-            <textarea id="descricao" name="descricao" rows="5" required><?php echo $tarefa["descricao"]; ?></textarea>
+            <textarea id="descricao" name="descricao" rows="5" required><?php echo e($tarefa["descricao"]); ?></textarea>
 
             <label for="data_tarefa">Data da tarefa</label>
-            <input type="date" id="data_tarefa" name="data_tarefa" value="<?php echo $tarefa["data_tarefa"]; ?>" required>
+            <input type="date" id="data_tarefa" name="data_tarefa" value="<?php echo e($tarefa["data_tarefa"]); ?>" required>
 
             <label for="status">Status</label>
             <select id="status" name="status" required>

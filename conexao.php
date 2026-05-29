@@ -4,6 +4,8 @@ $usuario = "root";
 $senha = "";
 $banco = "empresa_agendamento";
 
+mysqli_report(MYSQLI_REPORT_OFF);
+
 $conexao = mysqli_connect($servidor, $usuario, $senha, $banco);
 
 if (!$conexao) {
