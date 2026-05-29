@@ -41,15 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="logo">TS</div>
-        <nav>
-            <a href="../dashboard.php">Dashboard</a>
-            <a class="active" href="listar.php">Usuários</a>
-            <a href="../tarefas/listar.php">Tarefas</a>
-            <a href="../logout.php">Sair</a>
-        </nav>
-    </aside>
+    <?php render_sidebar("usuarios", "../"); ?>
 
     <main class="content">
         <header class="topbar">

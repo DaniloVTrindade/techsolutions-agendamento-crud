@@ -231,6 +231,8 @@ button {
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
     width: 260px;
     padding: 26px 20px;
     background:
@@ -240,13 +242,26 @@ button {
     box-shadow: 10px 0 36px rgba(17, 24, 39, 0.22);
 }
 
-.sidebar::after {
-    content: "TechSolutions";
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+}
+
+.sidebar-brand strong {
     display: block;
-    margin-top: 14px;
     color: #f8fafc;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 900;
+}
+
+.sidebar-brand span {
+    display: block;
+    margin-top: 2px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 800;
 }
 
 .sidebar nav {
@@ -301,6 +316,64 @@ button {
 
 .sidebar a.active {
     box-shadow: inset 3px 0 0 var(--warning);
+}
+
+.sidebar-footer {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.user-chip {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.user-chip > span {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(245, 184, 65, 0.18);
+    color: var(--warning);
+    font-weight: 900;
+}
+
+.user-chip strong,
+.user-chip small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-chip strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.user-chip small {
+    margin-top: 3px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.logout-link {
+    justify-content: center;
+    background: rgba(180, 35, 24, 0.16);
+    color: #fecaca !important;
+}
+
+.logout-link:hover {
+    background: rgba(180, 35, 24, 0.28) !important;
 }
 
 .content {
@@ -554,7 +627,8 @@ tbody tr:hover {
         width: 100%;
     }
 
-    .sidebar::after {
+    .sidebar-brand div,
+    .sidebar-footer {
         display: none;
     }
 
