@@ -31,6 +31,8 @@ if ($resultado_concluidas) {
     $linha = mysqli_fetch_assoc($resultado_concluidas);
     $concluidas = $linha["total"];
 }
+
+$tarefas_recentes = mysqli_query($conexao, "SELECT * FROM tarefas ORDER BY data_tarefa DESC, id DESC LIMIT 5");
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -82,6 +84,38 @@ if ($resultado_concluidas) {
         <section class="actions">
             <a class="button" href="usuarios/cadastrar.php">Cadastrar usuário</a>
             <a class="button secondary" href="tarefas/cadastrar.php">Cadastrar tarefa</a>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Tarefas recentes</h2>
+                <a href="tarefas/listar.php">Ver todas</a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!$tarefas_recentes || mysqli_num_rows($tarefas_recentes) == 0) { ?>
+                        <tr>
+                            <td colspan="3" class="empty">Nenhuma tarefa cadastrada.</td>
+                        </tr>
+                    <?php } ?>
+
+                    <?php while ($tarefa = mysqli_fetch_assoc($tarefas_recentes)) { ?>
+                        <tr>
+                            <td><?php echo e($tarefa["titulo"]); ?></td>
+                            <td><?php echo date("d/m/Y", strtotime($tarefa["data_tarefa"])); ?></td>
+                            <td><span class="status <?php echo classe_status($tarefa["status"]); ?>"><?php echo e($tarefa["status"]); ?></span></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
         </section>
     </main>
 </body>

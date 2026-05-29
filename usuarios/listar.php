@@ -5,6 +5,7 @@ include "../helpers.php";
 
 $resultado = mysqli_query($conexao, "SELECT * FROM usuarios ORDER BY nome");
 $sucesso = isset($_GET["sucesso"]) ? $_GET["sucesso"] : "";
+$erro = isset($_GET["erro"]) ? $_GET["erro"] : "";
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -39,6 +40,10 @@ $sucesso = isset($_GET["sucesso"]) ? $_GET["sucesso"] : "";
                 <div class="notice">Operacao realizada com sucesso.</div>
             <?php } ?>
 
+            <?php if ($erro == "usuario_logado") { ?>
+                <div class="alert">Voce nao pode excluir o usuario que esta logado no sistema.</div>
+            <?php } ?>
+
             <table>
                 <thead>
                     <tr>
@@ -62,7 +67,9 @@ $sucesso = isset($_GET["sucesso"]) ? $_GET["sucesso"] : "";
                             <td><?php echo e($usuario["email"]); ?></td>
                             <td class="row-actions">
                                 <a href="editar.php?id=<?php echo e($usuario["id"]); ?>">Editar</a>
-                                <a class="danger" href="excluir.php?id=<?php echo e($usuario["id"]); ?>" onclick="return confirm('Deseja excluir este usuario?')">Excluir</a>
+                                <?php if ($usuario["id"] != $_SESSION["usuario_id"]) { ?>
+                                    <a class="danger" href="excluir.php?id=<?php echo e($usuario["id"]); ?>" onclick="return confirm('Deseja excluir este usuario?')">Excluir</a>
+                                <?php } ?>
                             </td>
                         </tr>
                     <?php } ?>
